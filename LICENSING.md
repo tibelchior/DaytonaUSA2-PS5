@@ -30,9 +30,9 @@ are used only as the title's art. If a rights holder objects, they are withdrawn
 
 ## Releases
 
-A release is the source: this repository, without `build/`, `dist/` or any file from the game. There is **no built title** in it. A title's
-`eboot.bin` holds the game's program relinked from the PC release, and its `pc/` folder holds the ROM sets, so a title can only be made by
-someone who has those files, on their own computer.
+A release is the built title, packed by `tools/package-release.sh`, with none of the game's files: no ROM set, no `ui/` folder, no
+`daytona2.exe`. Its `eboot.bin` does hold the program of the PC release, relinked for the PS5, and its shaders translated. That program
+has no published licence: if its author objects, the release is withdrawn. The licence texts of what is linked in are in `licenses/`.
 
 ## Performance panel (outrun2-decomp)
 

@@ -4,7 +4,14 @@ A static relink of the closed PC build (`daytona2.exe`, release 0.0.18 of [wansz
 for the PS5: the exe's x86-64 code runs natively; every Windows/CRT/SDL import is a shim (`ps5/runtime`), and its Direct3D 11 renderer runs
 on the console's GPU through a Direct3D 11-on-Vulkan layer. Plays on the console.
 
-**No game code or data is in this repository.** You supply your own files and build the title on your own computer.
+**No game code or data is in this repository.**
+
+## Playing a release
+
+1. Unzip the release and copy `PPSA99811` to `/data/homebrew/PPSA99811` on the console.
+2. Put your own game files into its `pc/` folder: the `ui` folder from
+   [DaytonaUSA2-0.0.18-PC.zip](https://github.com/wanszai/DaytonaUSA2/releases/tag/0.0.18) and the arcade ROM sets.
+   `PUT_THE_GAME_FILES_HERE.txt` there lists them.
 
 ## Building
 
@@ -12,7 +19,7 @@ Needs Docker, and `unzip` and `rsync` on the host. Put these in `rom/` (or point
 
 | file | what it is | needed |
 | --- | --- | --- |
-| `DaytonaUSA2-0.0.18-PC.zip` | the PC release | yes |
+| `DaytonaUSA2-0.0.18-PC.zip` | the PC release, [download](https://github.com/wanszai/DaytonaUSA2/releases/tag/0.0.18) | yes |
 | `dayto2pe.zip` | the arcade set of Daytona USA 2 Power Edition | yes |
 | `daytona2.zip` | the arcade set of Daytona USA 2 | optional: an extra track |
 | `scud.zip` | Scud Race, MAME parent set (`epr-19688.17` to `epr-19691.20`; the `scudau` chips are refused) | optional: an extra track |
@@ -47,4 +54,4 @@ compiler offset (`lea TABLE-START`), which must be re-checked for each release, 
 `tools/host/build-host.sh` (after one `./build.sh runtime`; uses the Python module `capstone` if it is installed), then put the ROM sets and
 the release's `ui/` folder in `build/run` and run `SR_DUMP=60 tools/host/run-host.sh 45`. It draws with a software Vulkan driver.
 
-Licences and credits: `LICENSING.md`. Do not redistribute built titles: the upstream exe has no licence.
+Licences and credits: `LICENSING.md`. The upstream exe has no licence: see "Releases" there.
