@@ -1,0 +1,2 @@
+FROM daytona2-host
+RUN dnf -y -q install vkd3d-compiler

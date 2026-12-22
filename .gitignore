@@ -1,0 +1,24 @@
+# build output and the packaged title (holds your game files)
+build/
+dist/
+data/
+*.log
+*.o
+__pycache__/
+*.pyc
+
+# your own copy of the game never goes in the repository
+rom/
+/pc/
+*.exe
+*.EXE
+*.dll
+*.zip
+
+# generated from the exe's shaders (game data)
+sr_shaders.h
+
+.DS_Store
+.claude/
+.vscode/
+.idea/

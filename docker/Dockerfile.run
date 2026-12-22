@@ -1,0 +1,5 @@
+# Linux x86-64 runner for the host test driver (tools/host): SDL2 and a software Vulkan driver (lavapipe).
+FROM --platform=linux/amd64 debian:trixie
+RUN apt-get update && apt-get install -y --no-install-recommends clang lld make python3 libsdl2-dev libvulkan-dev mesa-vulkan-drivers \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /work
